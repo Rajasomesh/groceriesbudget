@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Grocery Tracker</title>
+
   <style>
     :root {
       --bg: #f5f3f0;
@@ -30,416 +31,241 @@
     }
 
     body {
-      font-family: "Inter", "Poppins", sans-serif;
+      font-family: "Inter", sans-serif;
       background: var(--bg);
       color: var(--text);
-      margin: 0;
       padding: 20px;
-      transition: background 0.4s, color 0.4s;
     }
 
     h1 {
       text-align: center;
       color: var(--accent-hover);
-      font-weight: 600;
-      margin-bottom: 25px;
     }
 
     .container {
-      max-width: 700px;
+      max-width: 800px;
       margin: auto;
       background: var(--card);
-      padding: 25px;
+      padding: 20px;
       border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .top-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
     button {
       border: none;
       border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 0.95em;
+      padding: 8px 12px;
       cursor: pointer;
-      transition: 0.3s;
     }
 
-    .btn {
-      background: var(--accent);
-      color: white;
-    }
+    .btn { background: var(--accent); color: white; }
+    .theme-btn { border: 1px solid var(--accent); }
 
-    .btn:hover {
-      background: var(--accent-hover);
-      transform: scale(1.05);
-    }
-
-    .theme-btn {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-
-    .theme-btn:hover {
-      background: var(--accent);
-      color: white;
-    }
-
-    input {
-      padding: 10px;
+    input, select {
+      padding: 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      outline: none;
-      font-size: 1em;
+      width: 100%;
       background: var(--input-bg);
       color: var(--text);
-      transition: 0.3s;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 6px var(--accent);
-    }
-
-    .search-bar {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-      position: relative;
-    }
-
-    #suggestions {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      position: absolute;
-      top: 42px;
-      width: calc(100% - 90px);
-      z-index: 3;
-      display: none;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    #suggestions div {
-      padding: 10px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    #suggestions div:hover {
-      background: var(--accent);
-      color: white;
     }
 
     table {
       width: 100%;
-      border-collapse: collapse;
       margin-top: 20px;
+      border-collapse: collapse;
     }
 
     th, td {
-      border-bottom: 1px solid var(--border);
       padding: 10px;
       text-align: center;
-      vertical-align: middle;
+      border-bottom: 1px solid var(--border);
     }
 
     th {
       background: var(--accent);
       color: white;
-      font-weight: 500;
-    }
-
-    td input {
-      width: 90%;
-      min-width: 80px;
-      padding: 8px;
-      font-size: 0.95em;
-    }
-
-    td button {
-      background: var(--danger);
-      color: white;
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-
-    td button:hover {
-      background: #c62828;
     }
 
     .totals {
       text-align: right;
-      font-weight: bold;
       margin-top: 20px;
-      font-size: 1.1em;
+      font-weight: bold;
     }
 
     .positive { color: var(--success); }
     .negative { color: var(--danger); }
-
-    .mode-label {
-      font-size: 0.9em;
-      color: var(--accent-hover);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-
-    .budget-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .budget-box label {
-      font-weight: 600;
-    }
-
-    /* 📱 Responsive Design */
-    @media (max-width: 768px) {
-      body { padding: 10px; }
-      .container { padding: 15px; }
-      h1 { font-size: 1.6em; }
-
-      .search-bar {
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      #suggestions {
-        width: 100%;
-        top: 85px;
-      }
-
-      table, th, td { font-size: 0.9em; }
-      th, td { padding: 8px; }
-
-      td input {
-        width: 100%;
-        padding: 8px;
-        font-size: 1em;
-      }
-
-      td button {
-        padding: 8px 12px;
-        font-size: 0.95em;
-      }
-
-      th:nth-child(2), td:nth-child(2) { width: 35%; } /* Price column wider */
-      th:nth-child(3), td:nth-child(3) { width: 20%; } /* Action column wider */
-
-      .totals { text-align: center; }
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 1.4em; }
-      button { font-size: 0.85em; padding: 8px 10px; }
-      input { font-size: 0.9em; }
-
-      .budget-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .top-controls {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-
-      td input {
-        width: 100%;
-        font-size: 1em;
-      }
-
-      td button {
-        width: 100%;
-        padding: 8px;
-      }
-
-      th:nth-child(2), td:nth-child(2) { width: 45%; } /* even larger price column */
-      th:nth-child(3), td:nth-child(3) { width: 25%; }
-    }
   </style>
 </head>
+
 <body>
-  <h1>🌿 Grocery Tracker</h1>
 
-  <div class="container">
-    <div class="top-controls">
-      <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
-      <button class="btn" onclick="toggleMode()">Switch Mode</button>
-    </div>
+<h1>🌿 Grocery Tracker</h1>
 
-    <p id="modeLabel" class="mode-label"><strong>Mode:</strong> Planning (Before Market)</p>
+<div class="container">
 
-    <div class="budget-box">
-      <label>Budget (₹):</label>
-      <input type="number" id="budgetInput" placeholder="Enter your budget" oninput="updateBudget()">
-    </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+  <button class="btn" onclick="toggleMode()">Switch Mode</button>
 
-    <div class="search-bar">
-      <input type="text" id="itemName" placeholder="Search or add item..." oninput="searchItems(this.value)">
-      <button class="btn" onclick="addItem()">Add</button>
-      <div id="suggestions"></div>
-    </div>
+  <p id="modeLabel"><b>Mode:</b> Planning</p>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Price (₹)</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="itemList"></tbody>
-    </table>
+  <br>
 
-    <div class="totals">
-      <p id="totalAmount">Total Spent: ₹0</p>
-      <p id="remainingAmount">Remaining: ₹0</p>
-    </div>
+  <label>Budget (₹):</label>
+  <input type="number" id="budgetInput" oninput="updateBudget()">
+
+  <br><br>
+
+  <input type="text" id="itemName" placeholder="Enter item">
+  <button class="btn" onclick="addItem()">Add</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Type</th>
+        <th>Price (₹)</th>
+        <th>Total (₹)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="itemList"></tbody>
+  </table>
+
+  <div class="totals">
+    <p id="totalAmount">Total: ₹0</p>
+    <p id="remainingAmount">Remaining: ₹0</p>
   </div>
 
-  <script>
-    let mode = "planning";
-    let theme = localStorage.getItem("theme") || "light";
-    let items = JSON.parse(localStorage.getItem("groceryItems")) || [];
-    let budget = Number(localStorage.getItem("budget")) || 0;
+</div>
 
-    document.documentElement.setAttribute("data-theme", theme);
+<script>
+let items = JSON.parse(localStorage.getItem("groceryItems")) || [];
+let budget = Number(localStorage.getItem("budget")) || 0;
+let mode = "planning";
+let theme = localStorage.getItem("theme") || "light";
 
-    function renderItems(filter = "") {
-      const tbody = document.getElementById("itemList");
-      tbody.innerHTML = "";
-      let total = 0;
+document.documentElement.setAttribute("data-theme", theme);
+document.getElementById("budgetInput").value = budget;
 
-      const filteredItems = items.filter(item =>
-        item.name.toLowerCase().includes(filter.toLowerCase())
-      );
+function addItem() {
+  const name = document.getElementById("itemName").value.trim();
+  if (!name) return;
 
-      filteredItems.forEach((item, index) => {
-        total += Number(item.price) || 0;
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td>${item.name}</td>
-          <td>${
-            mode === "shopping"
-              ? `<input type="number" value="${item.price || ''}" placeholder="Enter price" onchange="updatePrice(${index}, this.value)">`
-              : item.price || "-"
-          }</td>
-          <td><button onclick="deleteItem(${index})">❌</button></td>
-        `;
-        tbody.appendChild(row);
-      });
+  items.push({
+    name,
+    quantity: 1,
+    price: "",
+    type: "per"
+  });
 
-      const remaining = budget - total;
-      document.getElementById("totalAmount").textContent = "Total Spent: ₹" + total;
-      const remainingEl = document.getElementById("remainingAmount");
-      remainingEl.textContent = "Remaining: ₹" + remaining;
-      remainingEl.className = remaining < 0 ? "negative" : "positive";
+  document.getElementById("itemName").value = "";
+  renderItems();
+}
 
-      localStorage.setItem("groceryItems", JSON.stringify(items));
-    }
+function updateQuantity(i, val) {
+  items[i].quantity = Number(val);
+  renderItems();
+}
 
-    function addItem() {
-      const name = document.getElementById("itemName").value.trim();
-      if (!name) return;
-      if (!items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
-        items.push({ name, price: "" });
-      }
-      document.getElementById("itemName").value = "";
-      hideSuggestions();
-      renderItems();
-    }
+function updateType(i, val) {
+  items[i].type = val;
+  renderItems();
+}
 
-    function updatePrice(index, price) {
-      items[index].price = price;
-      renderItems();
-    }
+function updatePrice(i, val) {
+  items[i].price = Number(val);
+  renderItems();
+}
 
-    function deleteItem(index) {
-      items.splice(index, 1);
-      renderItems();
-    }
+function calculateTotal(item) {
+  if (!item.price) return 0;
+  return item.type === "per"
+    ? item.quantity * item.price
+    : item.price;
+}
 
-    function toggleMode() {
-      mode = mode === "planning" ? "shopping" : "planning";
-      document.getElementById("modeLabel").innerHTML = `<strong>Mode:</strong> ${
-        mode === "planning" ? "Planning (Before Market)" : "Shopping (At Market)"
-      }`;
-      renderItems();
-    }
+function deleteItem(i) {
+  items.splice(i, 1);
+  renderItems();
+}
 
-    function updateBudget() {
-      budget = Number(document.getElementById("budgetInput").value);
-      localStorage.setItem("budget", budget);
-      renderItems();
-    }
+function toggleMode() {
+  mode = mode === "planning" ? "shopping" : "planning";
+  document.getElementById("modeLabel").innerHTML =
+    "<b>Mode:</b> " + (mode === "planning" ? "Planning" : "Shopping");
+  renderItems();
+}
 
-    function searchItems(query) {
-      const suggestionsEl = document.getElementById("suggestions");
-      if (!query) {
-        suggestionsEl.style.display = "none";
-        renderItems();
-        return;
-      }
+function toggleTheme() {
+  theme = theme === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+}
 
-      const matches = items.filter(i =>
-        i.name.toLowerCase().startsWith(query.toLowerCase())
-      );
+function updateBudget() {
+  budget = Number(document.getElementById("budgetInput").value);
+  localStorage.setItem("budget", budget);
+  renderItems();
+}
 
-      renderItems(query);
-      suggestionsEl.innerHTML = "";
-      if (matches.length) {
-        matches.forEach(m => {
-          const div = document.createElement("div");
-          div.textContent = m.name;
-          div.onclick = () => {
-            document.getElementById("itemName").value = m.name;
-            suggestionsEl.style.display = "none";
-            renderItems(m.name);
-          };
-          suggestionsEl.appendChild(div);
-        });
-        suggestionsEl.style.display = "block";
-      } else {
-        suggestionsEl.style.display = "none";
-      }
-    }
+function renderItems() {
+  const tbody = document.getElementById("itemList");
+  tbody.innerHTML = "";
 
-    function hideSuggestions() {
-      document.getElementById("suggestions").style.display = "none";
-    }
+  let total = 0;
 
-    document.addEventListener("click", e => {
-      if (!e.target.closest(".search-bar")) hideSuggestions();
-    });
+  items.forEach((item, i) => {
+    const itemTotal = calculateTotal(item);
+    total += itemTotal;
 
-    function toggleTheme() {
-      theme = theme === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
-    }
+    const row = document.createElement("tr");
 
-    document.getElementById("budgetInput").value = budget;
-    renderItems();
-  </script>
+    row.innerHTML = `
+      <td>${item.name}</td>
+
+      <td>
+        <input type="number" value="${item.quantity}" min="1"
+        onchange="updateQuantity(${i}, this.value)">
+      </td>
+
+      <td>
+        <select onchange="updateType(${i}, this.value)">
+          <option value="per" ${item.type==="per"?"selected":""}>Per Piece</option>
+          <option value="total" ${item.type==="total"?"selected":""}>Total</option>
+        </select>
+      </td>
+
+      <td>
+        ${
+          mode === "shopping"
+          ? `<input type="number" value="${item.price || ""}" 
+             onchange="updatePrice(${i}, this.value)">`
+          : item.price || "-"
+        }
+      </td>
+
+      <td>₹${itemTotal}</td>
+
+      <td><button onclick="deleteItem(${i})">❌</button></td>
+    `;
+
+    tbody.appendChild(row);
+  });
+
+  const remaining = budget - total;
+
+  document.getElementById("totalAmount").textContent = "Total: ₹" + total;
+
+  const rem = document.getElementById("remainingAmount");
+  rem.textContent = "Remaining: ₹" + remaining;
+  rem.className = remaining < 0 ? "negative" : "positive";
+
+  localStorage.setItem("groceryItems", JSON.stringify(items));
+}
+
+renderItems();
+</script>
+
 </body>
 </html>
